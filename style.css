@@ -1,0 +1,95 @@
+body {
+    /* 1. Add the Background Image */
+    background-image: url('background.png'); /* Ensure your file is named this */
+    background-size: cover;          /* Cover the entire window */
+    background-position: center;     /* Center the image */
+    background-attachment: fixed;    /* Keep background static while scrolling */
+    background-repeat: no-repeat;
+    
+    color: white;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* New: An overlay container to make text pop against the detailed painting */
+.content-overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.countdown-container {
+    text-align: center;
+    /* Optional: A subtle glow for the whole group */
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+}
+
+.release-header {
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    /* Text shadow to ensure it is readable over the central figure */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+#countdown {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* Good for smaller screens */
+}
+
+.time-box {
+    /* 2. Transparent background for readability */
+    background: rgba(30, 30, 30, 0.7); /* Semi-transparent charcoal */
+    padding: 20px 30px;
+    border-radius: 12px;
+    min-width: 90px;
+    
+    /* Stronger shadow and a sharp border make it pop over the heavy texture */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    
+    /* Keeps the painting visible but blurred, great over heavy textures */
+    backdrop-filter: blur(5px);
+}
+
+.time-box span {
+    font-size: 4rem; /* Larger font for primary numbers */
+    font-weight: bold;
+    display: block;
+    color: #fff;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.3); /* Subtle depth */
+}
+
+.time-box p {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #ffcc00; /* Contrast color: Bright gold/yellow looks great against the dark art */
+    letter-spacing: 1px;
+}
+
+/* Media query for smaller mobile screens */
+@media (max-width: 600px) {
+    #countdown {
+        gap: 10px;
+    }
+    .time-box {
+        padding: 15px 20px;
+        min-width: 60px;
+    }
+    .time-box span {
+        font-size: 2.5rem;
+    }
+    .release-header {
+        font-size: 1.5rem;
+    }
+}
